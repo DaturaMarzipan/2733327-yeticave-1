@@ -17,6 +17,10 @@ function count_time($expire_date): array
     $cur_date = strtotime("now");
     $diff = $expire_date - $cur_date;
 
+    if ($diff < 0) {
+        $diff = 0;
+    }
+
     return $time_left = [
         'hours'   => str_pad(floor($diff/3600), 2, "0", STR_PAD_LEFT),
         'minutes' => str_pad(floor(($diff%3600)/60), 2, "0", STR_PAD_LEFT),
