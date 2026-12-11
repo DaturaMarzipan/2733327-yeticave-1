@@ -11,8 +11,8 @@
     <ul class="promo__list">
 
         <?php foreach ($categories as $category): ?>
-            <li class="promo__item promo__item--boards">
-                <a class="promo__link" href="pages/all-lots.html"><?= htmlspecialchars ($category) ?></a>
+            <li class=<?= "promo__item promo__item--" . $category['code'] ?>>
+                <a class="promo__link" href="pages/all-lots.html"><?= htmlspecialchars ($category['name']) ?></a>
             </li>
         <?php endforeach; ?>
 
@@ -27,20 +27,26 @@
         <?php foreach ($lots as $lot): ?>
             <li class="lots__item lot">
                 <div class="lot__image">
-                    <img src="<?= $lot['picture_path'] ?>" width="350" height="260" alt="">
+                    <img src="<?= $lot['image_path'] ?>" width="350" height="260" alt="">
                 </div>
                 <div class="lot__info">
-                    <span class="lot__category"><?= htmlspecialchars($lot['category']) ?></span>
+                    <span class="lot__category"><?= htmlspecialchars($lot['cat']) ?></span>
                     <h3 class="lot__title"><a class="text-link" href="pages/lot.html"><?= htmlspecialchars($lot['name']) ?></a></h3>
                     <div class="lot__state">
                         <div class="lot__rate">
-                            <span class="lot__amount">Стартовая цена</span>
-                            <span class="lot__cost"><?= format_price($lot['price']) ?></span>
+                            <span class="lot__amount"><?= format_price($lot['starting_bid']) ?></span>
+                            <span class="lot__cost">
+                                <?php if ($lot['current_price'] === null) {
+                                    echo format_price($lot['starting_bid']);
+                                }
+                                else {echo format_price($lot['starting_bid']);
+                                }
+                                ?></span>
                         </div>
                         <div class="lot__timer timer">
-                            <?php if (count_time($lot['expire_date'])['hours'] === '00'):?>
-                            <span style="color:red;"><?= count_time($lot['expire_date'])['hours'] ?> : <?= count_time($lot['expire_date'])['minutes'] ?></span>
-                            <?php else: print count_time($lot['expire_date'])['hours'] ?> : <?= count_time($lot['expire_date'])['minutes']; endif ?>
+                            <?php if (count_time($lot['expire_time'])['hours'] === '00'):?>
+                                <span style="color:red;"><?= count_time($lot['expire_time'])['hours'] ?> : <?= count_time($lot['expire_time'])['minutes'] ?></span>
+                            <?php else: print count_time($lot['expire_time'])['hours'] ?> : <?= count_time($lot['expire_time'])['minutes']; endif ?>
                         </div>
                     </div>
                 </div>

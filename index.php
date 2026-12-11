@@ -21,7 +21,9 @@ $page_header = include_template ('layouts/_main-header.php', compact(
     'user_name'
 ));
 
-$page_footer = include_template ('layouts/_main-footer.php');
+$page_footer = include_template ('layouts/_main-footer.php', compact(
+    'categories'
+));
 
 $layout_content = include_template ('layout.php', ['content' => $page_content, 'title' => 'Главная', 'header' => $page_header, 'footer' => $page_footer]);
 
