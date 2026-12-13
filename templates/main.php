@@ -1,7 +1,12 @@
 <?php
 
-/** @var array $categories */
-/** @var array $lots */
+/** @var array<array{name: string, code: string}> $categories */
+/** @var array<array{name: string,
+ *      image_path: string,
+ *      cat: string,
+ *      starting_bid: int,
+ *      expire_time: string,
+ *      current_price: int }> $lots */
 
 ?>
 
@@ -11,7 +16,7 @@
     <ul class="promo__list">
 
         <?php foreach ($categories as $category): ?>
-            <li class=<?= "promo__item promo__item--" . $category['code'] ?>>
+            <li class=<?= "promo__item promo__item--" . htmlspecialchars($category['code']) ?>>
                 <a class="promo__link" href="pages/all-lots.html"><?= htmlspecialchars ($category['name']) ?></a>
             </li>
         <?php endforeach; ?>
@@ -27,7 +32,7 @@
         <?php foreach ($lots as $lot): ?>
             <li class="lots__item lot">
                 <div class="lot__image">
-                    <img src="<?= $lot['image_path'] ?>" width="350" height="260" alt="">
+                    <img src="<?= htmlspecialchars($lot['image_path']) ?>" width="350" height="260" alt="">
                 </div>
                 <div class="lot__info">
                     <span class="lot__category"><?= htmlspecialchars($lot['cat']) ?></span>
@@ -36,12 +41,7 @@
                         <div class="lot__rate">
                             <span class="lot__amount"><?= format_price($lot['starting_bid']) ?></span>
                             <span class="lot__cost">
-                                <?php if ($lot['current_price'] === null) {
-                                    echo format_price($lot['starting_bid']);
-                                }
-                                else {echo format_price($lot['starting_bid']);
-                                }
-                                ?></span>
+                                <?= $lot['current_price'] ?></span>
                         </div>
                         <div class="lot__timer timer">
                             <?php if (count_time($lot['expire_time'])['hours'] === '00'):?>
