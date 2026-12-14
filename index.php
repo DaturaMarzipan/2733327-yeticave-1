@@ -1,7 +1,12 @@
 <?php
 
-/** @var array $categories */
-/** @var array $lots */
+/** @var array<array{name: string, code: string}> $categories */
+/** @var array<array{name: string,
+ *      image_path: string,
+ *      cat: string,
+ *      starting_bid: int,
+ *      expire_time: string,
+ *      current_price: int }> $lots */
 
 declare(strict_types=1);
 
@@ -21,7 +26,9 @@ $page_header = include_template ('layouts/_main-header.php', compact(
     'user_name'
 ));
 
-$page_footer = include_template ('layouts/_main-footer.php');
+$page_footer = include_template ('layouts/_main-footer.php', compact(
+    'categories'
+));
 
 $layout_content = include_template ('layout.php', ['content' => $page_content, 'title' => 'Главная', 'header' => $page_header, 'footer' => $page_footer]);
 
