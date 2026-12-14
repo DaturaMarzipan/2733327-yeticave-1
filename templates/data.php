@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 $con = mysqli_connect("mysql", "root", "password", "yeticave");
-if ($con === false) {
+if (!$con) {
     print("Connection error: " . mysqli_connect_error());
     die();
 }
@@ -28,10 +28,10 @@ $result = mysqli_query($con, $sql);
 if (!$result) {
     $error = mysqli_error($con);
     print("MySQL error: " . $error);
+    die();
 }
-else {
-    $lots = mysqli_fetch_all($result, MYSQLI_ASSOC);
-}
+$lots = mysqli_fetch_all($result, MYSQLI_ASSOC);
+
 
 $sql = "SELECT name, code FROM categories";
 $result = mysqli_query($con, $sql);
@@ -39,9 +39,8 @@ $result = mysqli_query($con, $sql);
 if (!$result) {
     $error = mysqli_error($con);
     print("MySQL error: " . $error);
+    die();
 }
-else {
-    $categories = mysqli_fetch_all($result, MYSQLI_ASSOC);
-}
+$categories = mysqli_fetch_all($result, MYSQLI_ASSOC);
 
 
