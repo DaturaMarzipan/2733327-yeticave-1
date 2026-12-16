@@ -36,18 +36,22 @@
                 </div>
                 <div class="lot__info">
                     <span class="lot__category"><?= htmlspecialchars($lot['cat']) ?></span>
-                    <h3 class="lot__title"><a class="text-link" href="pages/lot.html"><?= htmlspecialchars($lot['name']) ?></a></h3>
+                    <h3 class="lot__title"><a class="text-link" href="lot.php?tab=<?= ($lot['id']) ?>"><?= htmlspecialchars($lot['name']) ?></a></h3>
                     <div class="lot__state">
                         <div class="lot__rate">
                             <span class="lot__amount"><?= format_price($lot['starting_bid']) ?></span>
                             <span class="lot__cost">
                                 <?= $lot['current_price'] ?></span>
                         </div>
-                        <div class="lot__timer timer">
-                            <?php if (count_time($lot['expire_time'])['hours'] === '00'):?>
-                                <span style="color:red;"><?= count_time($lot['expire_time'])['hours'] ?> : <?= count_time($lot['expire_time'])['minutes'] ?></span>
-                            <?php else: print count_time($lot['expire_time'])['hours'] ?> : <?= count_time($lot['expire_time'])['minutes']; endif ?>
-                        </div>
+                        <?php if (count_time($lot['expire_time'])['hours'] === '00'):?>
+                            <div class="lot-item__timer timer timer--finishing">
+                                <span><?= count_time($lot['expire_time'])['hours'] ?> : <?= count_time($lot['expire_time'])['minutes'] ?></span>
+                            </div>
+                        <?php else:?>
+                            <div class="lot-item__timer timer">
+                                <span><?= count_time($lot['expire_time'])['hours'] ?> : <?= count_time($lot['expire_time'])['minutes'] ?></span>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </li>

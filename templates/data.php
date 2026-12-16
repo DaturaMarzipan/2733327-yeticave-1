@@ -17,6 +17,7 @@ $sql = "SELECT
         l.image_path,
         l.expire_time,
         c.name AS cat,
+        l.id,
     COALESCE((SELECT MAX(b.price) FROM bids b WHERE b.lot_id = l.id), l.starting_bid) AS current_price
     FROM lots l
     JOIN categories c ON l.category_id = c.id

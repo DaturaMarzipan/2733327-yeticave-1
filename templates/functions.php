@@ -26,3 +26,30 @@ function count_time($expire_date): array
         'minutes' => str_pad(floor(($diff%3600)/60), 2, "0", STR_PAD_LEFT),
     ];
 }
+
+function count_bid_time($placed_date): string
+{
+    $placed_date = strtotime($placed_date);
+    $cur_date = strtotime("now");
+    $diff = $cur_date - $placed_date;
+
+    if ($diff < 0) {
+        $diff = 0;
+    }
+
+    $hours = floor($diff/3600);
+    $minutes = floor($diff%3600/60);
+    $days = floor($diff/86400);
+
+    if ($days === 0) {
+        if ($hours === 0) {
+            return $minutes . ' минут назад';
+        }
+        else {
+            return $hours . ' часов назад';
+        }
+    }
+    else {
+            return $days . ' дней назад';
+        }
+}
