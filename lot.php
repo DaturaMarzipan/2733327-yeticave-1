@@ -1,7 +1,7 @@
 <?php
 
 
-/** @var array<array{name: string, code: string}> $categories */
+/** @var array<array{id: int, name: string, code: string}> $categories */
 /** @var array $lot_inf */
 /** @var int $bids_amount */
 /** @var int $new_bid */

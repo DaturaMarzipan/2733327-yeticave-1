@@ -49,3 +49,50 @@ function count_bid_time($placed_date): string
     return $days . get_noun_plural_form($days, ' день назад', ' дня назад', ' дней назад');
 
 }
+
+function validateImage(string $img_path): string|null
+{
+    if (mime_content_type($img_path) !== 'image/png') {
+        return 'Файл должен иметь формат png, jpg или jpeg';
+    }
+
+    return null;
+
+}
+
+function validateMI($mi): string|null
+{
+    if (filter_var($mi, FILTER_VALIDATE_INT) === false) {
+        return 'Введите целое число';
+    }
+    if ($mi <= 0) {
+        return 'Число должно быть больше нуля';
+    }
+    return null;
+
+}
+
+function validateSB($sb): string|null
+{
+    if (filter_var($sb, FILTER_VALIDATE_INT) === false) {
+        return 'Введите число';
+    }
+    if ($sb <= 0) {
+        return 'Число должно быть больше нуля';
+    }
+    return null;
+
+}
+
+function validateDate(string $date): string|null
+{
+    if (is_date_valid($date) === false) {
+        return 'Дата должна иметь формат «ГГГГ-ММ-ДД» ';
+    }
+
+    if ((strtotime($date) - time()) < 86400) {
+        return 'Срок аукциона не может быть меньше 1 дня';
+    }
+
+    return null;
+}
