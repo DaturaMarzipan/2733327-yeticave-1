@@ -52,7 +52,20 @@ function count_bid_time($placed_date): string
 
 function validateImage(string $img_path): string|null
 {
-    if (mime_content_type($img_path) !== 'image/png') {
+    if (!is_uploaded_file($_FILES[$img_path]['tmp_name'])) {
+        return 'Загрузите изображение';
+    }
+
+    if ($_FILES[$img_path]['size'] > 62914560) {
+        return 'Размер файла не должен превышать 7,5 МБ';
+    }
+
+    if ($_FILES[$img_path]['error'] !== UPLOAD_ERR_OK) {
+        return 'Ошибка загрузки файла';
+    };
+
+    $type = mime_content_type($_FILES[$img_path]['tmp_name']);
+    if (!in_array($type, ['image/png','image/jpeg'], true)) {
         return 'Файл должен иметь формат png, jpg или jpeg';
     }
 
@@ -60,24 +73,12 @@ function validateImage(string $img_path): string|null
 
 }
 
-function validateMI($mi): string|null
+function validatePrice($price): string|null
 {
-    if (filter_var($mi, FILTER_VALIDATE_INT) === false) {
+    if (filter_var($price, FILTER_VALIDATE_INT) === false) {
         return 'Введите целое число';
     }
-    if ($mi <= 0) {
-        return 'Число должно быть больше нуля';
-    }
-    return null;
-
-}
-
-function validateSB($sb): string|null
-{
-    if (filter_var($sb, FILTER_VALIDATE_INT) === false) {
-        return 'Введите число';
-    }
-    if ($sb <= 0) {
+    if ($price <= 0) {
         return 'Число должно быть больше нуля';
     }
     return null;
