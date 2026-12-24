@@ -34,7 +34,7 @@ if (!$result) {
 $lots = mysqli_fetch_all($result, MYSQLI_ASSOC);
 
 
-$sql = "SELECT name, code FROM categories";
+$sql = "SELECT id, name, code FROM categories";
 $result = mysqli_query($con, $sql);
 
 if (!$result) {
