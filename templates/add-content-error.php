@@ -23,7 +23,11 @@
         <div class="form__item<?= $class ?>">
           <label for="lot-name">Наименование <sup>*</sup></label>
           <input id="lot-name" type="text" name="lot-name" placeholder="Введите наименование лота" value="<?= htmlspecialchars($new_lot['lot-name']) ?>">
-          <span class="form__error"><?= $errors['lot-name'] ?></span>
+            <span class="form__error">
+            <?php foreach ($errors['lot-name'] as $error):
+                echo $error;?> <br>
+            <?php endforeach; ?>
+        </span>
         </div>
 
         <?php $class = isset($errors['category']) ? ' form__item--invalid' : "" ?>
@@ -35,7 +39,11 @@
                 <option value="<?= $category['id'] ?>"><?= htmlspecialchars($category['name']) ?></option>
               <?php endforeach; ?>
           </select>
-          <span class="form__error"><?= $errors['category'] ?></span>
+            <span class="form__error">
+            <?php foreach ($errors['category'] as $error):
+                echo $error;?> <br>
+            <?php endforeach; ?>
+        </span>
         </div>
       </div>
 
@@ -43,11 +51,15 @@
       <div class="form__item form__item--wide<?= $class?>">
         <label for="message">Описание <sup>*</sup></label>
         <textarea id="message" name="message" placeholder="Напишите описание лота" ><?= htmlspecialchars($new_lot['message']) ?></textarea>
-        <span class="form__error"><?= $errors['message'] ?></span>
+          <span class="form__error">
+            <?php foreach ($errors['message'] as $error):
+                echo $error;?> <br>
+            <?php endforeach; ?>
+        </span>
       </div>
 
       <?php $class = isset($errors['lot-img']) ? ' form__item--invalid' : "";
-            $text = isset($errors['lot-img']) ? $errors['lot-img'] : htmlspecialchars($_FILES['lot-img']['name']); ?>
+            $text = isset($errors['lot-img']) ? $errors['lot-img'][0] : htmlspecialchars($_FILES['lot-img']['name']); ?>
       <div class="form__item form__item--file<?= $class?>">
         <label>Изображение <sup>*</sup></label>
         <div class="form__input-file">
@@ -63,21 +75,33 @@
         <div class="form__item form__item--small<?= $class?>">
           <label for="lot-rate">Начальная цена <sup>*</sup></label>
           <input id="lot-rate" type="text" name="lot-rate" placeholder="0" value="<?= htmlspecialchars($new_lot['lot-rate']) ?>">
-          <span class="form__error"><?= $errors['lot-rate'] ?></span>
+            <span class="form__error">
+            <?php foreach ($errors['lot-rate'] as $error):
+                echo $error;?> <br>
+            <?php endforeach; ?>
+        </span>
         </div>
 
         <?php $class = isset($errors['lot-step']) ? ' form__item--invalid' : "" ?>
         <div class="form__item form__item--small<?= $class?>">
           <label for="lot-step">Шаг ставки <sup>*</sup></label>
           <input id="lot-step" type="text" name="lot-step" placeholder="0" value="<?= htmlspecialchars($new_lot['lot-step']) ?>">
-          <span class="form__error"><?= $errors['lot-step'] ?></span>
+            <span class="form__error">
+            <?php foreach ($errors['lot-step'] as $error):
+                echo $error;?> <br>
+            <?php endforeach; ?>
+        </span>
         </div>
 
         <?php $class = isset($errors['lot-date']) ? ' form__item--invalid' : "" ?>
         <div class="form__item<?= $class?>">
           <label for="lot-date">Дата окончания торгов <sup>*</sup></label>
           <input class="form__input-date" id="lot-date" type="text" name="lot-date" placeholder="Введите дату в формате ГГГГ-ММ-ДД" value="<?= htmlspecialchars($new_lot['lot-date']) ?>">
-          <span class="form__error"><?= $errors['lot-date'] ?></span>
+            <span class="form__error">
+            <?php foreach ($errors['lot-date'] as $error):
+                echo $error;?> <br>
+            <?php endforeach; ?>
+        </span>
         </div>
       </div>
       <span class="form__error form__error--bottom">Пожалуйста, исправьте ошибки в форме.</span>

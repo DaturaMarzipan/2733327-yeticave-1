@@ -7,12 +7,12 @@
     <ul class="nav__list container">
         <?php foreach ($categories as $category) : ?>
             <li class="nav__item">
-                <a href="../pages/all-lots.html"><?= htmlspecialchars ($category['name']) ?></a>
+                <a href="/pages/all-lots.html"><?= htmlspecialchars ($category['name']) ?></a>
             </li>
         <?php endforeach; ?>
     </ul>
 </nav>
-<form class="form container" action="../sign-up.php" method="post" autocomplete="off">
+<form class="form container" action="/sign-up.php" method="post" autocomplete="off">
     <h2>Регистрация нового аккаунта</h2>
     <div class="form__item">
         <label for="email">E-mail <sup>*</sup></label>
