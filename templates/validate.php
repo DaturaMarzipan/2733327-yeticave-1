@@ -118,7 +118,7 @@ function validateImage(array $allData, string $field): ?string
     if (empty($field)) {
         return null;
     }
-    if (!is_uploaded_file($_FILES[$field]['tmp_name'])) {
+    if (empty($_FILES[$field]['tmp_name']) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE) {
         return 'Загрузите изображение';
     }
 
