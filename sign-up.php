@@ -4,8 +4,8 @@
 /** @var $con */
 /** @var array<array{id: int, name: string, code: string}> $categories */
 
-require_once 'init.php';
-require_once "templates/validate.php";
+require_once __DIR__ . '/init.php';
+require_once __DIR__ . "/templates/validate.php";
 
 $is_auth = rand(0, 1);
 $user_name = 'Sleepy cat';
@@ -27,18 +27,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     die();
 }
 
-$user = filter_input_array(
-    INPUT_POST,
-    [
-        'email' => FILTER_DEFAULT,
-        'password' => FILTER_DEFAULT,
-        'name' => FILTER_DEFAULT,
-        'message' => FILTER_DEFAULT
-    ]
-);
+$user = array_merge($_POST, $_FILES, $_GET);
 $setRules =
     [
-        'email'    => ['Required', 'Unique:users', 'Email'],
+        'email'    => ['Required', 'Unique:users,email', 'Email'],
         'password' => ['Required'],
         'name'     => ['Required'],
         'message'  => ['Required']
@@ -68,8 +60,9 @@ $insert_user = [
  $stmt = db_get_prepare_stmt($con, $sql, $insert_user);
  $result = mysqli_stmt_execute($stmt);
  if (!$result) {
-     print mysqli_stmt_error($con) . mysqli_error($con);;
+     print mysqli_stmt_error($stmt) . mysqli_error($con);;
      die();
  }
 
 header('Location: /pages/login.html');
+ exit;

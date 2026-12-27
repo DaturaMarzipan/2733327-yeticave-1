@@ -21,7 +21,7 @@
         <label for="email">E-mail <sup>*</sup></label>
         <input id="email" type="text" name="email" placeholder="Введите e-mail" value="<?= htmlspecialchars($user['email']) ?>">
         <span class="form__error">
-            <?php foreach ($errors['email'] as $error):
+            <?php foreach ($errors['email'] ?? [] as $error):
                 echo $error;?> <br>
             <?php endforeach; ?>
         </span>
@@ -29,9 +29,9 @@
     <?php $class = isset($errors['password']) ? ' form__item--invalid' : '' ?>
     <div class="form__item<?= $class ?>">
         <label for="password">Пароль <sup>*</sup></label>
-        <input id="password" type="password" name="password" placeholder="Введите пароль" value="<?= htmlspecialchars($user['password']) ?>">
+        <input id="password" type="password" name="password" placeholder="Введите пароль">
         <span class="form__error">
-            <?php foreach ($errors['password'] as $error):
+            <?php foreach ($errors['password'] ?? [] as $error):
             echo $error;?> <br>
             <?php endforeach; ?>
         </span>
@@ -41,7 +41,7 @@
         <label for="name">Имя <sup>*</sup></label>
         <input id="name" type="text" name="name" placeholder="Введите имя" value="<?= htmlspecialchars($user['name']) ?>">
         <span class="form__error">
-            <?php foreach ($errors['name'] as $error):
+            <?php foreach ($errors['name'] ?? [] as $error):
                 echo $error;?> <br>
             <?php endforeach; ?>
         </span>
@@ -51,7 +51,7 @@
         <label for="message">Контактные данные <sup>*</sup></label>
         <textarea id="message" name="message" placeholder="Напишите как с вами связаться" ><?= htmlspecialchars($user['message']) ?></textarea>
         <span class="form__error">
-            <?php foreach ($errors['message'] as $error):
+            <?php foreach ($errors['message'] ?? [] as $error):
                 echo $error;?> <br>
             <?php endforeach; ?>
         </span>

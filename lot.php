@@ -13,8 +13,8 @@ $is_auth = rand(0, 1);
 
 $user_name = 'Sleepy cat';
 
-require_once 'init.php';
-require_once 'templates/lot_data.php';
+require_once __DIR__ . '/init.php';
+require_once __DIR__ . '/templates/lot_data.php';
 
 $page_content = include_template('lot_content.php', compact(
     'categories',

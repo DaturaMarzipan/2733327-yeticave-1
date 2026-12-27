@@ -24,7 +24,7 @@
           <label for="lot-name">Наименование <sup>*</sup></label>
           <input id="lot-name" type="text" name="lot-name" placeholder="Введите наименование лота" value="<?= htmlspecialchars($new_lot['lot-name']) ?>">
             <span class="form__error">
-            <?php foreach ($errors['lot-name'] as $error):
+            <?php foreach ($errors['lot-name'] ?? [] as $error):
                 echo $error;?> <br>
             <?php endforeach; ?>
         </span>
@@ -40,7 +40,7 @@
               <?php endforeach; ?>
           </select>
             <span class="form__error">
-            <?php foreach ($errors['category'] as $error):
+            <?php foreach ($errors['category'] ?? [] as $error):
                 echo $error;?> <br>
             <?php endforeach; ?>
         </span>
@@ -52,7 +52,7 @@
         <label for="message">Описание <sup>*</sup></label>
         <textarea id="message" name="message" placeholder="Напишите описание лота" ><?= htmlspecialchars($new_lot['message']) ?></textarea>
           <span class="form__error">
-            <?php foreach ($errors['message'] as $error):
+            <?php foreach ($errors['message'] ?? [] as $error):
                 echo $error;?> <br>
             <?php endforeach; ?>
         </span>
@@ -76,7 +76,7 @@
           <label for="lot-rate">Начальная цена <sup>*</sup></label>
           <input id="lot-rate" type="text" name="lot-rate" placeholder="0" value="<?= htmlspecialchars($new_lot['lot-rate']) ?>">
             <span class="form__error">
-            <?php foreach ($errors['lot-rate'] as $error):
+            <?php foreach ($errors['lot-rate'] ?? [] as $error):
                 echo $error;?> <br>
             <?php endforeach; ?>
         </span>
@@ -87,7 +87,7 @@
           <label for="lot-step">Шаг ставки <sup>*</sup></label>
           <input id="lot-step" type="text" name="lot-step" placeholder="0" value="<?= htmlspecialchars($new_lot['lot-step']) ?>">
             <span class="form__error">
-            <?php foreach ($errors['lot-step'] as $error):
+            <?php foreach ($errors['lot-step'] ?? [] as $error):
                 echo $error;?> <br>
             <?php endforeach; ?>
         </span>
@@ -98,7 +98,7 @@
           <label for="lot-date">Дата окончания торгов <sup>*</sup></label>
           <input class="form__input-date" id="lot-date" type="text" name="lot-date" placeholder="Введите дату в формате ГГГГ-ММ-ДД" value="<?= htmlspecialchars($new_lot['lot-date']) ?>">
             <span class="form__error">
-            <?php foreach ($errors['lot-date'] as $error):
+            <?php foreach ($errors['lot-date'] ?? [] as $error):
                 echo $error;?> <br>
             <?php endforeach; ?>
         </span>
