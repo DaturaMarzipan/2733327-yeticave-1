@@ -41,7 +41,7 @@
                         <div class="lot__rate">
                             <span class="lot__amount"><?= format_price($lot['starting_bid']) ?></span>
                             <span class="lot__cost">
-                                <?= $lot['current_price'] ?></span>
+                                <?= format_price($lot['current_price']) ?></span>
                         </div>
                         <?php if (count_time($lot['expire_time'])['hours'] === '00'):?>
                             <div class="lot-item__timer timer timer--finishing">

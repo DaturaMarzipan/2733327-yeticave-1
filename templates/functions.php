@@ -49,3 +49,21 @@ function count_bid_time($placed_date): string
     return $days . get_noun_plural_form($days, ' день назад', ' дня назад', ' дней назад');
 
 }
+
+function show_page(array $blocks, array $data, string $title): string
+{
+    $page_content = include_template ($blocks['page'], compact(
+        $data['page']
+    ));
+
+    $page_header = include_template ($blocks['header'], compact(
+        $data['header']
+    ));
+
+    $page_footer = include_template ($blocks['footer'], compact(
+        $data['footer']
+    ));
+
+    return include_template ('layout.php', ['content' => $page_content, 'title' => $title, 'header' => $page_header, 'footer' => $page_footer]);
+
+}

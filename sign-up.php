@@ -1,8 +1,16 @@
 <?php
 
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
 
 /** @var $con */
 /** @var array<array{id: int, name: string, code: string}> $categories */
+
+if (isset($_SESSION['user'])) {
+    http_response_code(403);;
+    exit();
+}
 
 require_once __DIR__ . '/init.php';
 require_once __DIR__ . "/templates/validate.php";

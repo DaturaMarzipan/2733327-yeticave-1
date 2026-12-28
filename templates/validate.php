@@ -148,3 +148,38 @@ function validateTomorrow(array $allData, string $field): ?string
     }
     return null;
 }
+
+function validateExists(array $allData, string $field, array $table, mysqli $link): ?string
+{
+    if (empty($allData[$field])) {
+        return null;
+    }
+
+    if (validateUnique($allData, $field, $table, $link) === null) {
+        return 'Пользователь с таким '. $field . ' не найден';
+    }
+    return null;
+}
+
+function validateMatches(array $allData, string $field, array $table, mysqli $link): ?string
+{
+    if (empty($allData[$field])) {
+        return null;
+    }
+
+    if (validateExists($allData, $table[3], $table, $link) !== null) {
+        return null;
+    }
+
+    $sql = 'SELECT ' . $table[2] . ' FROM ' . $table[0] . ' WHERE ' . $table[1] . ' = ?';
+    $stmt = mysqli_prepare($link, $sql);
+    mysqli_stmt_bind_param($stmt, 's', $allData[$table[3]]);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $password = mysqli_fetch_array($result);
+    if (password_verify($allData[$field] ,$password[0]) !== true) {
+        return 'Вы ввели неверный пароль';
+    }
+
+    return null;
+}
