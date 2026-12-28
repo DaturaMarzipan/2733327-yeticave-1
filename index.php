@@ -14,7 +14,7 @@ $is_auth = rand(0, 1);
 
 $user_name = 'Sleepy cat';
 
-require_once 'init.php';
+require_once __DIR__ . '/init.php';
 
 $page_content = include_template ( 'main.php', compact(
     'categories',
