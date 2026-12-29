@@ -1,8 +1,6 @@
 <?php
 
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
+declare(strict_types=1);
 
 /** @var array<array{id: int, name: string, code: string}> $categories */
 /** @var array $lot_inf */

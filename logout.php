@@ -1,7 +1,6 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/init.php';
 
 unset($_SESSION['user']);
-$_SESSION = [];
 header("Location: /index.php");

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /** @var array<array{name: string, code: string}> $categories */
 /** @var array<array{name: string,
  *      image_path: string,
