@@ -1,22 +1,21 @@
 <?php
 
+declare(strict_types=1);
 
 /** @var $con */
 /** @var array<array{id: int, name: string, code: string}> $categories */
 
 require_once __DIR__ . '/init.php';
+if (isset($_SESSION['user'])) {
+    http_response_code(403);;
+    exit();
+}
 require_once __DIR__ . "/templates/validate.php";
-
-$is_auth = rand(0, 1);
-$user_name = 'Sleepy cat';
 
 $page_content = include_template('sign-up-content.php', compact(
     'categories'
 ));
-$page_header = include_template('layouts/_main-header.php', compact(
-    'is_auth',
-    'user_name'
-));
+$page_header = include_template('layouts/_main-header.php');
 $page_footer = include_template('layouts/_main-footer.php', compact(
     'categories'
 ));
